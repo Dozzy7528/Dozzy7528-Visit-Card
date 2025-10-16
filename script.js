@@ -4,10 +4,14 @@ document.addEventListener('mousemove', function(e) {
     const body = document.body;
 
     // Вычисляем цвета на основе положения мыши
-    const red = Math.floor(x * 2 * 255);
-    const green = Math.floor(y * 2 * 255);
-    const blue = Math.floor((x + y) / 2 * 255);
+    const red = Math.floor(Math.min(1, x * 2) * 255);
+    const green = Math.floor(Math.min(1, y * 2) * 255);
+    const blue = Math.floor(Math.min(1, (x + y) / 2) * 255);
+
+    const invertedRed = 255 - red;
+    const invertedGreen = 255 - green;
+    const invertedBlue = 255 - blue;
 
     // Устанавливаем радиальный градиент как фон
-    body.style.background = `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgb(${red}, ${green}, ${blue}), rgb(${255 / red}, ${255 / green}, ${255 - blue}))`;
+    body.style.background = `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgb(${red}, ${green}, ${blue}), rgb(${invertedRed}, ${invertedGreen}, ${invertedBlue}))`;
 });
